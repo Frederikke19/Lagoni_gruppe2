@@ -1,0 +1,344 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #f2ede4;
+  --cream-dark: #e8e0d0;
+  --red: #c0392b;
+  --red-light: #e05a4a;
+  --text: #2a2218;
+  --muted: #8a7a68;
+}
+
+body.f_body {
+  background: var(--cream);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.f_checker-header {
+  /*background-image: url("../billeder/menukort.jpeg");*/
+  background-color: var(--cream);
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+}
+
+.f_checker-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../forside_imgs/entre.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.f_logo {
+  color: transparent;
+  animation: fadeDown 0.9s ease both;
+  width: 70%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.f_h1 {
+  text-align: center;
+  padding-top: 2%;
+  padding-bottom: 10%;
+}
+
+/* ── MAIN CONTENT AREA ── */
+.f_main {
+  padding: 60px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── LAYOUT: nav + photo grid ── */
+.f_content-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.f_content-row .f_nav {
+  border: 1.5px solid var(--red);
+  padding: 20px 18px;
+  align-self: start;
+  animation: fadeIn 1s 0.3s ease both;
+}
+
+.f_content-row .f_nav ul {
+  list-style: none;
+}
+
+.f_content-row .f_nav ul li {
+  padding: 5px 0;
+}
+
+.f_content-row .f_nav ul li a {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: capitalize;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.f_content-row .f_nav ul li a:hover {
+  color: var(--red);
+}
+
+.f_photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  animation: fadeIn 1s 0.5s ease both;
+}
+
+.f_photo-grid .f_cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── TAGLINE ── */
+.f_tagline {
+  margin: 100px auto 0;
+  max-width: 700px;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 1s 0.7s ease both;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── LOWER SECTION ── */
+.f_lower {
+  background: var(--cream);
+  padding: 60px 40px 100px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.f_lower-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.f_lower-image {
+  width: 100%;
+  height: auto;
+  border-radius: 0px;
+}
+
+.f_lower-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0px;
+}
+
+.f_lower-text {
+  font-size: 14px;
+  line-height: 1.85;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-align: right;
+}
+
+.f_kilde {
+  grid-column: 2;
+  text-align: right;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+  align-self: start;
+}
+
+.f_watermark {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: clamp(200px, 25vw, 600px);
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.f_watermark.visible {
+  opacity: 0.5;
+}
+
+.f_watermark svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ── WELCOME HEADING (mobile only) ── */
+.f_welcome-heading {
+  display: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 7vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1.15;
+  order: 1;
+}
+
+@media (max-width: 700px) {
+  .f_main {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 24px 60px;
+  }
+
+  .f_welcome-heading {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .f_tagline {
+    order: 3;
+    max-width: 100%;
+    margin: 4rem 2rem 2rem;
+  }
+
+  /*tror der skal noget med burgermenu ind i disse to????*/
+  .f_content-row {
+    order: 2;
+    display: block;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .f_content-row .f_nav ul {
+    display: flex;
+  }
+
+  .f_photo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    animation: fadeIn 1s 0.5s ease both;
+    width: 50%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .f_photo-grid .f_cell:nth-child(n + 5) {
+    display: none;
+  }
+
+  .f_lower-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .f_lower-image {
+    width: 100%;
+    height: auto;
+    border-radius: 0px;
+    grid-row: 1/3;
+    grid-column: 1/3;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  .f_lower-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0px;
+  }
+
+  .f_lower-text {
+    z-index: 2;
+    font-size: 14px;
+    line-height: 1.85;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-align: right;
+    grid-row: 1/4;
+    grid-column: 2/4;
+    /*backdrop-filter: blur(1px);*/
+    color: var(--text);
+    text-shadow:
+      -1px -1px 0 #f2ede4,
+      1px -1px 0 #f2ede4,
+      -1px 1px 0 #f2ede4,
+      1px 1px 0 #f2ede4;
+  }
+
+  .f_kilde {
+    grid-column: 2/4;
+    grid-row: 4;
+    z-index: 2;
+    text-align: right;
+    text-shadow:
+      -1px -1px 0 #f2ede4,
+      1px -1px 0 #f2ede4,
+      -1px 1px 0 #f2ede4,
+      1px 1px 0 #f2ede4;
+  }
+
+  .f_watermark {
+    width: clamp(125px, 25vw, 600px);
+  }
+}

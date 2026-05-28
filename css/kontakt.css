@@ -1,0 +1,212 @@
+/* ── PAGE ── */
+
+body {
+  background-color: #f7f4e8;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── HEADING ── */
+
+h1 {
+  text-align: center;
+  font-family: "Amatic SC", sans-serif;
+  font-weight: bold;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding: 50px 20px 30px;
+  color: #2a2218;
+}
+
+/* ── GRID LAYOUT ── */
+
+.n-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 80px 80px;
+  align-items: start;
+}
+
+/* ── INFO TEXT ── */
+
+#form-info {
+  margin-bottom: 30px;
+}
+
+#form-info p {
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #2a2218;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+  padding-left: 40px;
+}
+
+/* ── FORM GROUPS ── */
+
+.n-form-group {
+  margin-bottom: 18px;
+}
+
+.n-form-group > label {
+  display: block;
+  font-family: "Amatic SC", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: #d13627;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+/* Asterisk on required text/email/textarea labels */
+.n-form-group:has(input[type="text"][required]) > label::after,
+.n-form-group:has(input[type="email"][required]) > label::after,
+.n-form-group:has(textarea[required]) > label::after {
+  content: "*";
+}
+
+/* ── INPUTS & TEXTAREA ── */
+
+.n-form-group input[type="text"],
+.n-form-group input[type="email"] {
+  width: 85%;
+  padding: 10px 14px;
+  background-color: #f7f4e8;
+  border: 1.5px solid #d13627;
+  border-radius: 8px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  color: #2a2218;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.n-form-group textarea {
+  width: 85%;
+  padding: 10px 14px;
+  background-color: #f7f4e8;
+  border: 1.5px solid #d13627;
+  border-radius: 8px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  color: #2a2218;
+  box-sizing: border-box;
+  outline: none;
+  height: 130px;
+  resize: vertical;
+}
+
+/* ── HINTS & ERRORS ── */
+
+#message-instruction {
+  font-family: "Open Sans", sans-serif;
+  font-size: 11px;
+  color: #8a7a68;
+  margin: 0 0 6px;
+}
+
+.n-error-message {
+  display: none;
+  color: #d13627;
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* ── CHECKBOX ── */
+
+.n-form-group label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: #2a2218;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.n-form-group label:has(input[type="checkbox"])::after {
+  content: none;
+}
+
+.n-form-group input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #d13627;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── SUBMIT BUTTON ── */
+
+#webform button[type="submit"] {
+  display: block;
+  margin: 24px auto 0;
+  padding: 6px 40px;
+  background: transparent;
+  border: 1px solid #2a2218;
+  font-family: "Amatic SC", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #2a2218;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+  border-radius: 6px;
+}
+
+#webform button[type="submit"]:hover {
+  background-color: #d13627;
+  border-color: #d13627;
+  color: #f7f4e8;
+}
+
+/* ── IMAGE ── */
+
+.n-contact-grid > div {
+  align-self: stretch;
+}
+
+.n-contact-grid > div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── MOBILE ── */
+
+@media (max-width: 700px) {
+  .n-contact-grid {
+    grid-template-columns: 1fr;
+    padding: 10px 24px 60px;
+    gap: 40px;
+  }
+
+  .n-contact-grid > div {
+    display: none;
+  }
+
+  .n-form-group input[type="text"],
+  .n-form-group input[type="email"],
+  .n-form-group textarea {
+    width: 100%;
+  }
+
+  #form-info p {
+    padding-left: 0;
+  }
+}

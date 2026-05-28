@@ -1,0 +1,90 @@
+.clogo img {
+  width: 500px;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 60px;
+  font-family: "Amatic SC";
+  letter-spacing: 20%;
+}
+
+h2 {
+  font-family: "Farsan";
+  letter-spacing: 15%;
+}
+
+h3 {
+  font-size: 60px;
+  font-family: "Amatic SC";
+  letter-spacing: 20%;
+}
+
+.h_menu {
+  margin-bottom: 40px;
+}
+
+.h_img1 {
+  margin-top: -20px;
+  margin-bottom: 20px;
+}
+
+.h_morgenmad,
+.h_frokost,
+.h_kager,
+.h_varmedrikke,
+.h_koldedrikke {
+  margin-bottom: 40px;
+}
+
+.h_galleri {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+.h_grid_1-1-1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.h_grid_1-1-1 img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  p {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body {
+    background-position: 50% 10%;
+  }
+
+  .h_grid_1-1-1 {
+    grid-template-columns: 1fr;
+  }
+}

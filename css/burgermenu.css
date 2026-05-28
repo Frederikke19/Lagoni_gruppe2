@@ -1,0 +1,88 @@
+.f_burger {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .f_burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+  }
+
+  .f_burger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background-color: #1a1a1a;
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+    transform-origin: center;
+  }
+
+  .f_burger.active span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .f_burger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .f_burger.active span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* Hide nav by default on mobile */
+  .f_nav {
+    display: none;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .f_nav.active {
+    display: inline-block;
+    border: 1.5px solid #c0392b;
+    padding: 20px 18px;
+  }
+
+  /* Stack links vertically when open */
+  .f_nav.active ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .f_nav.active ul li {
+    padding: 5px 0;
+  }
+
+  .f_nav.active ul li a {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: capitalize;
+    color: #2a2218;
+    text-decoration: none;
+    text-align: left;
+    transition: color 0.2s;
+  }
+
+  .f_nav.active ul li a:hover {
+    color: #c0392b;
+  }
+}

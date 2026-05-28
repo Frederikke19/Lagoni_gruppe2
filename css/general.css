@@ -1,0 +1,157 @@
+/*** MENU ***/
+
+.menu {
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+
+  padding: 10px 0;
+}
+
+.menu ul {
+  list-style: none;
+
+  display: flex;
+  justify-content: center;
+  gap: 120px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  color: black;
+  text-decoration: none;
+  font-size: 24px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-family: "amatic sc";
+  font-weight: bold;
+}
+
+/*** LOGO ***/
+
+.clogo {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.logo img {
+  width: 500px;
+}
+
+body {
+  background-color: #f7f4e8;
+  margin: 0;
+}
+
+/* Skrift */
+
+h1 {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: bold;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 20%;
+}
+
+h2 {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: 200;
+  font-size: clamp(2rem, 3vw, 2rem);
+  letter-spacing: 15%;
+}
+
+h3 {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: bold;
+  font-size: clamp(1.8rem, 2vw, 1.5rem);
+  letter-spacing: 10%;
+}
+
+h4 {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: bold;
+  font-size: clamp(1rem, 1vw, 0.8rem);
+}
+
+Menukort {
+  font-family: "Farsan", cursive;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+p {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: 7%;
+}
+
+.open-sans-paragraph {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings: "wdth" 82;
+}
+
+.amatic-sc-regular {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.amatic-sc-bold {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.farsan-regular {
+  font-family: "Farsan", cursive;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 15%;
+}
+
+.f_checker-header {
+  /*background-image: url("../billeder/menukort.jpeg");*/
+  background-color: var(--cream);
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+}
+
+.f_checker-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../forside_imgs/entre.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.f_logo {
+  color: transparent;
+  animation: fadeDown 0.9s ease both;
+  width: 70%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

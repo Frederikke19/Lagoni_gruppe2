@@ -1,0 +1,148 @@
+/*** LOGO ***/
+
+.clogo {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.clogo img {
+  width: 500px;
+}
+
+/*** MAIN ***/
+
+main {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+}
+
+/*** SKRIFT ***/
+
+/*** GRID ***/
+.cgrid_1-2,
+.cgrid_2-1 {
+  display: grid;
+  gap: 90px;
+  align-items: start;
+  margin-bottom: 160px;
+}
+
+.cgrid_2-1 {
+  grid-template-columns: 2fr 1fr;
+}
+
+.cgrid_1-2 {
+  grid-template-columns: 1fr 2fr;
+}
+
+.cgrid_2-1 img:not(.cheart1, .cheart3),
+.cgrid_1-2 img:not(.cheart2, .cheart3) {
+  width: 100%;
+  border-radius: 0%;
+  display: block;
+}
+
+/*** HEARTS ***/
+
+.cheart1 {
+  width: 150px;
+  opacity: 0.9;
+  position: absolute;
+  left: 20px;
+  transform: rotate(-8deg);
+}
+
+.cheart2 {
+  width: 150px;
+  position: absolute;
+  top: 650px;
+  right: 40px;
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+.cheart3 {
+  width: 150px;
+  position: absolute;
+  top: 1200px;
+  left: 600px;
+  transform: rotate(-10deg);
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 32px;
+    padding: 40px 30px;
+  }
+  .footer-hours,
+  .footer-links,
+  .footer-address {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.hjertebag_h1 {
+  text-align: center;
+}
+
+/*** MOBIL ***/
+
+@media (max-width: 700px) {
+  .burger {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+  }
+
+  .menu.active {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+    padding: 30px 0;
+  }
+
+  .logo img {
+    width: 260px;
+  }
+
+  .cgrid_1-2,
+  .cgrid_2-1 {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 100px;
+  }
+
+  .hjertebag_h1 {
+    font-size: 52px;
+    letter-spacing: 4px;
+    text-align: center;
+  }
+
+  /*h2 {
+    font-size: 34px;
+    letter-spacing: 4px;
+  }
+
+  p {
+    font-size: 16px;
+  }*/
+
+  .heart1,
+  .heart2,
+  .heart3 {
+    display: none;
+  }
+}

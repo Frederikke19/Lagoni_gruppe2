@@ -1,0 +1,90 @@
+.site-footer {
+  background: #3b4a38;
+  color: #d6cfc4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+  padding: 50px 60px;
+  min-height: 260px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.site-footer.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* åbningstider */
+.footer-hours {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+
+/* Links til højre */
+.footer-links {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+
+/*fordelingen af links*/
+.footer-links a,
+.footer-links span {
+  color: #d6cfc4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 2px;
+}
+
+.footer-links .link-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.footer-address {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+}
+
+.site-footer p {
+  margin: 0;
+  line-height: 1.8;
+  letter-spacing: 0.1em;
+}
+
+a:link {
+  color: #d6cfc4;
+}
+
+a:visited {
+  color: var(--red-light);
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 32px;
+    padding: 40px 30px;
+  }
+  .footer-hours,
+  .footer-links,
+  .footer-address {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
